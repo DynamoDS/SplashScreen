@@ -18,7 +18,7 @@
     "react": "^18.2.0",
     "react-bootstrap": "^2.5.0",
     "react-dom": "^18.2.0",
-    "react-scripts": "^5.0.1"
+    "prop-types": "^15.8.1"
   },
   "scripts": {
     "lint:check": "eslint src/ tests/",
@@ -34,14 +34,7 @@
     "lic_transitive": "npx @adsk/adsk-npm-license-puller --path . --app-name 'splash-screen' --verbose --about-box ./license_output/about-box_transitive.html --about-box-type desktop --transitive --year $(date \"+%Y\") --paos ./license_output/paos_transitive.csv",
     "generate_license": "npm run lic_direct && npm run lic_transitive",
     "test:unit": "NODE_ENV=test jest tests/App.test.js tests/Toast.test.js",
-    "test:e2e": "playwright test tests/e2e.test.js",
-    "eject": "react-scripts eject"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+    "test:e2e": "playwright test tests/e2e.test.js"
   },
   "browserslist": {
     "production": [
@@ -56,13 +49,32 @@
     ]
   },
   "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/preset-env": "^7.26.0",
+    "@babel/preset-react": "^7.26.0",
     "@playwright/test": "^1.49.0",
     "@testing-library/react": "^13.4.0",
-    "html-webpack-plugin": "^4.5.2",
+    "babel-loader": "^9.2.1",
+    "css-loader": "^7.1.2",
+    "eslint": "^8.57.1",
+    "eslint-plugin-react": "^7.37.5",
+    "html-webpack-plugin": "^5.6.3",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "style-loader": "^4.0.0",
+    "terser-webpack-plugin": "^5.3.10",
     "webpack": "^5.74.0",
-    "webpack-cli": "^4.10.0"
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.2.2"
   },
   "bugs": {
     "url": "https://github.com/DynamoDS/SplashScreen/issues"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.1",
+    "websocket-driver": "^0.8.3",
+    "http-proxy-middleware": "^2.0.12",
+    "body-parser": "^1.20.9",
+    "follow-redirects": "^1.16.2"
   }
 }
